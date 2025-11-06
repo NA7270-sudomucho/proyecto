@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Libro Digital de Imágenes</title>
+
+   <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      width: 100%;
+      background-color: #000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden; /* Evita scroll */
+    }
+
+    #book-container {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* La imagen ocupa la mayor parte del ancho, manteniendo proporción */
+    #book-img {
+      max-width: 95%;   /* Ocupa casi todo el ancho de la pantalla */
+      max-height: 95%;  /* Para que no pase del alto de la pantalla */
+      width: auto;
+      height: auto;
+      display: block;
+      margin: auto;
+      border-radius: 10px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+    }
+
+    /* Botones sobre la imagen */
+    .btn-nav {
+      position: absolute;
+      bottom: 20px;
+      background-color: rgba(0,123,255,0.8);
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      font-size: 16px;
+      font-weight: bold;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn-nav:hover {
+      background-color: rgba(0,86,179,0.9);
+      transform: scale(1.05);
+    }
+
+    #prev { left: 20px; }
+    #next { right: 20px; }
+   #btn-back {
+    position: absolute;
+    top: 50%;
+    right: 40px;
+    transform: translateY(-50%);
+    background-color: #ffffff;   /* Fondo blanco */
+    color: #22e71b;              /* Texto negro */
+    font-size: 32px;             /* Tamaño grande del texto */
+    font-weight: bold;           /* Texto grueso */
+    padding: 25px 50px;          /* Tamaño del botón */
+    border-radius: 15px;
+    border: 3px solid #000;
+    cursor: pointer;
+    z-index: 1000;               /* Asegura que esté visible encima de la imagen */
+    box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+}
+
+
+#btn-back:hover {
+    background-color: rgb(201, 247, 35);
+    transform: translateY(-50%) scale(1.1); /* Aumenta al pasar el mouse */
+}
+
+  </style>
+</head>
+
+<body>
+
+  <h1>Libro Digital de Imágenes</h1>
+
+  <div id="book-container">
+    <img id="book-img" src="" alt="Imagen del libro">
+
+    <div>
+      <button id="prev" class="btn-nav">⬅️ Anterior</button>
+      <button id="next" class="btn-nav">Siguiente ➡️</button>
+      <div id="book-container">
+    <img id="book-img" src="" alt="Imagen del libro">
+
+    <button id="btn-back" class="btn-nav" onclick="location.href='repaso.php'">🏠 Volver</button>
+</div>
+
+  </div>
+
+  <script>
+    // --- 1️⃣ AÑADE TUS IMÁGENES AQUÍ ---
+    const images = [
+      "imagenesrepaso/IMAGEN1.jpg",
+  "imagenesrepaso/CRANEO1.jpg",
+  "imagenesrepaso/CRANEO2.jpg",
+  "imagenesrepaso/CRANEO3.jpg",
+  "imagenesrepaso/COLUMNA1.jpg",
+  "imagenesrepaso/COLUMNA2.jpg",
+  "imagenesrepaso/COLUMNA3.jpg",
+  "imagenesrepaso/COLUMNA4.jpg",
+  "imagenesrepaso/COLUMNA5.jpg",
+  "imagenesrepaso/COSTILLAS1.jpg",
+  "imagenesrepaso/COSTILLAS2.jpg",
+  "imagenesrepaso/COSTILLAS3.jpg",
+  "imagenesrepaso/SUPERIOR1.jpg",
+  "imagenesrepaso/SUPERIOR2.jpg",
+  "imagenesrepaso/SUPERIOR3.jpg",
+  "imagenesrepaso/ILEON1.jpg",
+  "imagenesrepaso/HUMERO.jpg",
+  "imagenesrepaso/TARSO1.jpg",
+  "imagenesrepaso/TARSO2.jpg",
+  
+  
+];
+
+
+    let currentIndex = 0;
+    const bookImg = document.getElementById("book-img");
+
+    // Mostrar la imagen actual
+    function showImage(index) {
+      if(index < 0) index = images.length - 1;       // si pasa antes de la primera, va a la última
+      if(index >= images.length) index = 0;          // si pasa después de la última, vuelve a la primera
+      currentIndex = index;
+      bookImg.src = images[currentIndex];
+    }
+
+    // Botones
+    document.getElementById("prev").addEventListener("click", function() {
+      showImage(currentIndex - 1);
+    });
+
+    document.getElementById("next").addEventListener("click", function() {
+      showImage(currentIndex + 1);
+    });
+
+    // Inicializar primera imagen al cargar
+    window.onload = function() {
+      if(images.length > 0){
+        showImage(0);
+      } else {
+        bookImg.alt = "No hay imágenes cargadas. Añádelas en el arreglo 'images'.";
+      }
+    };
+  </script>
+
+</body>
+</html>
